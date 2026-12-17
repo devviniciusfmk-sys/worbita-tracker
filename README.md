@@ -16,14 +16,14 @@ O Worbita resolve isso com dados próprios: registra a visita, passa um identifi
 
 ```mermaid
 flowchart LR
-  LP[Landing page] -->|t.js ~6 KB| C[Coletor /collect]
-  LP -->|link do checkout + sck=sid_UUID| CK[Checkout Cakto / Hotmart]
-  C --> DB[(PostgreSQL · PGlite)]
-  CK -->|webhook assinado| W[/webhooks/cakto]
-  W -->|1. sck = sessão 2. fbclid = sessão| DB
-  W --> O[(capi_outbox)]
-  O -->|worker com retry, event_id = id do pagamento| M[Meta Conversions API]
-  DB --> P[Painel: visitas, rolagem, cliques, vendas, campanhas]
+  LP["Landing page"] -->|"t.js ~6 KB"| C["Coletor /collect"]
+  LP -->|"link do checkout + sck=sid_UUID"| CK["Checkout Cakto / Hotmart"]
+  C --> DB[("PostgreSQL / PGlite")]
+  CK -->|"webhook assinado"| W["Receptor /webhooks/cakto"]
+  W -->|"1. sck = sessão; 2. fbclid = sessão"| DB
+  W --> O[("capi_outbox")]
+  O -->|"worker com retry; event_id = id do pagamento"| M["Meta Conversions API"]
+  DB --> P["Painel: visitas, rolagem, cliques, vendas, campanhas"]
 ```
 
 1. **Script de página (`t.js`)**: carrega assíncrono, guarda visitante e sessão só com consentimento (LGPD), registra page view, rolagem 25/50/75/90, cliques em CTA, rotas SPA e presença. Decora links de checkout com UTMs e o id de sessão (`sck` na Cakto e Hotmart, `src` na Kirvano), preservando o valor que já existia.
