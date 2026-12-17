@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Worbita · Cadastros</title>
+  <link rel="stylesheet" href="/panel.css">
+  <script defer src="/panel.js"></script>
+</head>
+<body>
+  <section class="login-shell" id="signin" aria-labelledby="login-title">
+    <div class="login-brand"><span class="brand-mark" aria-hidden="true">W</span><span>Worbita</span></div>
+    <div class="login-card">
+      <span class="eyebrow">Rastreador de vendas</span>
+      <h1 id="login-title">Acesse seu espaço</h1>
+      <p class="muted">Cadastre suas LPs, contas e produtos. Cada conta vê apenas os próprios cadastros.</p>
+      <form id="login-form">
+        <label>E-mail<input name="user" type="email" autocomplete="username" required></label>
+        <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+        <button>Entrar</button>
+        <p id="login-message" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <small class="login-foot">Suas credenciais ficam protegidas. Não cole tokens neste painel.</small>
+  </section>
+
+  <div id="app" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">W</span><strong>Worbita</strong></div>
+      <nav aria-label="Navegação principal">
+        <a href="#status">Configuração</a>
+        <a href="#sites">Sites e LPs</a>
+        <a href="#contas">Contas</a>
+        <a href="#produtos">Produtos</a>
+      </nav>
+      <div class="sidebar-bottom"><span>Conta</span><strong id="account-email"></strong><button id="logout" class="logout">Sair</button></div>
+    </aside>
+    <main>
+      <header class="page-header">
+        <div><span class="eyebrow">Configuração do rastreador</span><h1>Cadastre seus dados</h1><p class="muted">Os registros começam vazios e ficam separados por conta.</p></div>
+        <span class="status-badge"><i aria-hidden="true"></i> Sem integrações conectadas</span>
+      </header>
+      <section class="notice" id="status">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <div><strong>Sem dados simulados</strong><p>Vendas, gastos, CPA e ROAS só aparecem depois da conexão e da chegada de dados reais. Tokens não são aceitos nesta tela; configure-os como arquivos protegidos no servidor.</p></div>
+      </section>
+      <section class="setup-flow" aria-label="Ordem de configuração">
+        <span><b>1</b> Site / LP</span><span><b>2</b> BM</span><span><b>3</b> Pixel e conta</span><span><b>4</b> Checkout</span><span><b>5</b> Produto</span>
+      </section>
+      <section class="box" id="sites">
+        <div class="section-head"><div><span class="step-label">ETAPA 1</span><h2>Sites e LPs</h2><p class="muted">Cadastre o domínio antes de criar o produto correspondente.</p></div></div>
+        <form id="site-form" class="form-grid two">
+          <label>Nome do site<input name="name" maxlength="100" placeholder="Ex.: Minha oferta" required></label>
+          <label>Domínio<input name="domain" type="text" inputmode="url" placeholder="minhaoferta.com.br" required></label>
+          <div class="form-actions"><button>Cadastrar site</button><span id="site-message" role="status" aria-live="polite"></span></div>
+        </form>
+        <div class="table-scroll" role="region" aria-label="Sites cadastrados" tabindex="0"><table id="sites-table"></table></div>
+        <p class="subtle">O domínio será validado como HTTPS. Para rastrear páginas, a instalação do script e a conexão de eventos ainda precisam ser configuradas.</p>
+      </section>
+      <section class="box" id="contas">
+        <div class="section-head"><div><span class="step-label">ETAPAS 2–4</span><h2>Contas e conexões</h2><p class="muted">Cadastre os identificadores corretos. As integrações continuam desligadas até a configuração segura das credenciais.</p></div></div>
+        <div class="config-grid">
+          <article class="config-card"><h3>Business Manager</h3><form id="bms-form" class="form-grid"><label>Identificador interno<input name="id" maxlength="48" placeholder="bm-principal" required></label><label>Nome da BM<input name="name" maxlength="100" placeholder="Nome para reconhecer" required></label><button>Cadastrar BM</button><span id="bms-message" role="status" aria-live="polite"></span></form><p class="subtle" id="bms-path-hint"></p></article>
+          <article class="config-card"><h3>Pixel</h3><form id="pixels-form" class="form-grid"><label>BM<select name="bm_id" required></select></label><label>ID do Pixel<input name="id" inputmode="numeric" required></label><label>Código de teste <span class="optional">opcional</span><input name="test_event_code" placeholder="Só para teste autorizado"></label><button>Cadastrar Pixel</button><span id="pixels-message" role="status" aria-live="polite"></span></form><p class="subtle">O código de teste não ativa envios sozinho.</p></article>
+          <article class="config-card"><h3>Conta de anúncios</h3><form id="ad_accounts-form" class="form-grid"><label>BM<select name="bm_id" required></select></label><label>ID da conta (act_…)<input name="id" inputmode="text" placeholder="act_123456789" required></label><button>Cadastrar conta</button><span id="ad_accounts-message" role="status" aria-live="polite"></span></form><p class="subtle">Gastos só serão exibidos depois de autorização de leitura.</p></article>
+          <article class="config-card"><h3>Checkout</h3><form id="checkouts-form" class="form-grid"><label>Identificador interno<input name="id" maxlength="48" placeholder="checkout-brasil" required></label><label>Plataforma<select name="platform" required><option value="">Selecione</option><option value="hotmart">Hotmart</option><option value="cakto">Cakto</option><option value="kirvano">Kirvano</option><option value="pulsefy">Pulsefy</option></select></label><button>Cadastrar checkout</button><span id="checkouts-message" role="status" aria-live="polite"></span></form><p class="subtle" id="checkouts-path-hint">O segredo não é conectado nesta etapa. Após a implantação, o administrador provisiona o arquivo protegido e isolado por conta. Não cole a credencial aqui.</p></article>
+        </div>
+        <div class="table-scroll" role="region" aria-label="Contas cadastradas" tabindex="0"><table id="accounts-table"></table></div>
+      </section>
+      <section class="box" id="produtos">
+        <div class="section-head"><div><span class="step-label">ETAPA 5</span><h2>Produtos e atribuição</h2><p class="muted">Cada produto conecta uma LP, um checkout e ativos da mesma BM.</p></div></div>
+        <form id="products-form" class="form-grid three">
+          <label>Identificador interno<input name="id" maxlength="48" placeholder="produto-principal" required></label>
+          <label>Nome do produto<input name="name" maxlength="100" required></label>
+          <label>LP / site<select name="site_id" required></select></label>
+          <label>ID do produto na plataforma<input name="platform_product_id" maxlength="160" required></label>
+          <label>Checkout<select name="checkout_id" required></select></label>
+          <label>BM<select name="bm_id" required></select></label>
+          <label>Pixel<select name="pixel_id" required></select></label>
+          <label>Conta de anúncios<select name="ad_account_id" required></select></label>
+          <label>IDs de campanha <span class="optional">opcional</span><input name="campaign_ids" placeholder="ID1, ID2, ID3"></label>
+          <div class="form-actions"><button>Cadastrar produto</button><span id="products-message" role="status" aria-live="polite"></span></div>
+        </form>
+        <p class="subtle">Campanha fica vinculada a um único produto por conta. Um par checkout + ID do produto aceita uma LP. Confira os IDs antes de salvar.</p>
+        <div class="table-scroll" role="region" aria-label="Produtos cadastrados" tabindex="0"><table id="products-table"></table></div>
+      </section>
+      <section class="empty-panel" aria-live="polite"><span class="empty-icon" aria-hidden="true">↗</span><div><h2>As métricas aparecem quando houver dados reais</h2><p>Sem vendas ou gastos no momento. Cadastre os vínculos e conecte as fontes para começar a receber dados. CPA e ROAS ficam indisponíveis até então, em vez de mostrar zero.</p></div></section>
+      <footer>Dados privados por conta · credenciais somente em arquivos protegidos no servidor · nenhuma compra ou evento será enviado automaticamente.</footer>
+    </main>
+  </div>
+</body>
+</html>

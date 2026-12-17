@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.local-data/
+evidence/
+pgdata/
+*.db
+*.sqlite
+*.mmdb
+secrets/
+segredos/
+relatorios/

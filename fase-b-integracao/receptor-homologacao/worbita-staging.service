@@ -1,0 +1,24 @@
+[Unit]
+Description=Receptor isolado de homologacao do Rastreador
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=worbita-staging
+StateDirectoryMode=0700
+Environment=TRACKER_HOMOLOG_HOST=staging-tracker.example.com
+Environment=TRACKER_HOMOLOG_PORT=19594
+ExecStart=/usr/bin/node /opt/worbita/homologacao-20261207/fase-b-integracao/receptor-homologacao/receiver.mjs
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=128M
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

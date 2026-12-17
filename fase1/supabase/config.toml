@@ -1,0 +1,3 @@
+project_id = "rastreador-fase1-local"
+[functions.collect]
+verify_jwt = false

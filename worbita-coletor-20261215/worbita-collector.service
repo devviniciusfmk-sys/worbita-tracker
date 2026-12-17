@@ -1,0 +1,31 @@
+[Unit]
+Description=Rastreador Worbita - coletor publico (t.js + /collect)
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=worbita-collector
+StateDirectoryMode=0700
+WorkingDirectory=/opt/worbita/worbita-coletor-20261215
+Environment=COLLECTOR_PORT=18781
+Environment=PGLITE_MODULE=/opt/worbita/fase1/node_modules/@electric-sql/pglite/dist/index.js
+LoadCredential=cakto_secret:/etc/worbita-collector/cakto_secret
+ExecStart=/usr/bin/node server.mjs
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=1024M
+CPUQuota=50%
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

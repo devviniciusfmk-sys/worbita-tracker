@@ -1,0 +1,21 @@
+http:
+  routers:
+    worbita-collector:
+      rule: "Host(`tracker.example.com`) && (Path(`/t.js`) || Path(`/collect`) || PathPrefix(`/collect/`) || Path(`/webhooks/cakto`))"
+      priority: 1000
+      entryPoints: [websecure]
+      service: worbita-collector
+      middlewares: [worbita-collector-size]
+      tls:
+        certResolver: letsencrypt
+  middlewares:
+    worbita-collector-size:
+      buffering:
+        maxRequestBodyBytes: 65536
+        memRequestBodyBytes: 65536
+  services:
+    worbita-collector:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: "http://127.0.0.1:18781"

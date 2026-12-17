@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>LP __NAME__ — fixture local</title>
+<script async src="http://127.0.0.1:18761/t.js" data-site="__SITE__" data-endpoint="http://127.0.0.1:18761/collect" data-consent="__CONSENT__" data-consent-version="fixture-v1"></script>
+<style>body{font:20px system-ui;max-width:760px;margin:48px auto}a,button{display:inline-block;padding:14px;margin:8px}section{height:1700px;background:linear-gradient(#eee,#bbc)}footer{padding:60px}</style>
+<h1>LP __NAME__: somente dados fictícios</h1><p>Fixture técnica. Nenhuma oferta ou compra real.</p>
+<button id="cta" data-track="local-test">CTA de teste</button>
+<button id="route" onclick="history.pushState({},'', '/oferta?utm_source=fixture-route')">Trocar rota SPA</button>
+<button id="grant" onclick="tr('consent',{granted:true,version:'fixture-v1'})">Aceitar medição</button>
+<button id="deny" onclick="tr('consent',false)">Recusar medição</button>
+<button id="flush" onclick="tr('flush')">Enviar lote</button>
+<p><a id="hotmart" href="https://pay.hotmart.com/FICTIONAL?sck=existing" onclick="event.preventDefault()">Checkout Hotmart fictício</a>
+<a id="cakto" href="https://pay.cakto.com.br/FICTIONAL" onclick="event.preventDefault()">Checkout Cakto fictício</a>
+<a id="kirvano" href="https://pay.kirvano.com/FICTIONAL" onclick="event.preventDefault()">Checkout Kirvano fictício</a></p>
+<label>Campo de teste <input id="private" value="nao-coletar-este-conteudo"></label><section>Role para medir profundidade.</section><footer>Fim da fixture __NAME__.</footer></html>

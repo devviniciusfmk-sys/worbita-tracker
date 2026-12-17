@@ -1,0 +1,14 @@
+{
+  "name": "rastreador-low-ticket-fase1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/phase1.test.mjs",
+    "local": "node local/server.mjs",
+    "build": "terser public/t.source.js --compress --mangle --output public/t.js"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.0",
+    "terser": "5.51.4"
+  }
+}

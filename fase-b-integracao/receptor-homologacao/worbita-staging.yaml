@@ -1,0 +1,20 @@
+http:
+  routers:
+    worbita-staging:
+      rule: "Host(`staging-tracker.example.com`) && (Path(`/healthz`) || Path(`/webhooks/hotmart`) || Path(`/webhooks/cakto`))"
+      entryPoints: [websecure]
+      service: worbita-staging
+      middlewares: [worbita-staging-size]
+      tls:
+        certResolver: letsencrypt
+  middlewares:
+    worbita-staging-size:
+      buffering:
+        maxRequestBodyBytes: 8192
+        memRequestBodyBytes: 8192
+  services:
+    worbita-staging:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: "http://127.0.0.1:19594"
