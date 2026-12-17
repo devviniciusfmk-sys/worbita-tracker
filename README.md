@@ -49,6 +49,9 @@ flowchart LR
 | Pasta | O quê |
 |---|---|
 | `fase1/` | Fundação: script, coletor, migrations, harness local com duas landing pages e testes |
+| `fase-a/` | Painel de laboratório multi-conta, normalização de vendas e gasto |
+| `fase2/` | Vendas: migrations, normalização de webhooks Hotmart/Cakto/Kirvano, RLS |
+| `fase3/` | Meta CAPI: fila de teste, webhooks com escopo por conta, painel visual, testes de segurança |
 | `worbita-coletor-20261215/` | Versão de produção do coletor + vendas + CAPI + painel |
 | `fase-b/` | Painel e cadastro autenticado (candidato local) |
 | `fase-b-integracao/` | Painel ligado a dados reais, Insights da Meta, receptor de homologação, release candidato |
@@ -77,7 +80,9 @@ Dono do produto e arquiteto. Defini o problema, o modelo de atribuição e as re
 
 ### Estado
 
-Coletor, script e receptor de vendas da Cakto rodaram em produção em dezembro de 2026. Painel multiusuário estilo SaaS em redesenho. Alguns módulos importam pastas auxiliares (`fase-a`, `fase2`, `fase3`) ainda não incluídas neste repositório.
+Coletor, script e receptor de vendas da Cakto rodaram em produção em dezembro de 2026. Painel multiusuário estilo SaaS em redesenho.
+
+Testes (`node --test`, PGlite 0.6.0, Node 22): fase1 11/12, fase-a 14/17, fase2 15/15, fase3 25/25, fase-b-integracao 16/16. A `fase-b` é um candidato antigo cujos testes falham (`Error: identity`) também na pasta original; foi substituída pela `fase-b-integracao`.
 
 ---
 

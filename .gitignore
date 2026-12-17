@@ -4,7 +4,7 @@ node_modules/
 !.env.example
 *.log
 .local-data/
-evidence/
+**/evidence/*
 pgdata/
 *.db
 *.sqlite
@@ -12,3 +12,6 @@ pgdata/
 secrets/
 segredos/
 relatorios/
+!fase-b-integracao/evidence/
+!fase-b-integracao/evidence/contas-e-pixels-20261207.json
+!fase-a/evidence/.gitkeep

@@ -1,0 +1,33 @@
+{
+  "source": "exemplo ficticio: troque pelo inventario da sua conta Meta",
+  "checked_at": "2026-12-07T00:00:00Z",
+  "completed_at": "2026-12-07T00:00:00Z",
+  "period": {"since": "2026-12-01", "until": "2026-12-07"},
+  "money_notes": {"billing": "valores em centavos", "insights": "gasto diario por conta"},
+  "accounts": [
+    {
+      "name": "Conta de exemplo", "act_id": "act_SUA_CONTA_ID",
+      "business": {"id": "SEU_BUSINESS_ID", "name": "Business de exemplo"},
+      "currency": "BRL", "timezone": "America/Sao_Paulo",
+      "account_status": 1, "account_status_label": "ativa",
+      "disable_reason": 0, "disable_reason_label": "nenhum",
+      "balance": "0", "amount_spent": "0", "spend_cap": "0", "active_ads": 0,
+      "spend_2026_12_01_to_07_minor": 0,
+      "daily_spend": [{"date": "2026-12-07", "currency": "BRL", "spendMinor": 0}],
+      "recent_spend_minor": 0, "recent_dates": ["2026-12-07"],
+      "last_spend_date": "2026-12-07", "last_spend_check": "2026-12-07T00:00:00Z",
+      "group": "exemplo", "pixel_ids": ["SEU_PIXEL_ID"]
+    }
+  ],
+  "businesses": [{"id": "SEU_BUSINESS_ID", "name": "Business de exemplo", "owned_pixel_ids": ["SEU_PIXEL_ID"], "client_pixel_ids": []}],
+  "pixels": [
+    {
+      "id": "SEU_PIXEL_ID", "name": "Pixel de exemplo", "account_ids": ["act_SUA_CONTA_ID"],
+      "businesses": [{"id": "SEU_BUSINESS_ID", "name": "Business de exemplo", "relationship": "owner"}],
+      "last_fired_time": "2026-12-07T00:00:00Z", "available": true,
+      "owner_business": {"id": "SEU_BUSINESS_ID", "name": "Business de exemplo"},
+      "inactive_7d": false, "candidate_for_test": true
+    }
+  ],
+  "issues": []
+}
