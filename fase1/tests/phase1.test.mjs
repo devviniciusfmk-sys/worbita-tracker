@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {mkdtemp,readFile,writeFile} from 'node:fs/promises';
+import {mkdir,mkdtemp,readFile,writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {initDB,adapter,FIXTURE,ROOT,evidence} from '../local/db.mjs';
@@ -110,6 +110,7 @@ await test('Fase 1: SQL real em PostgreSQL WASM, handler compartilhado e persist
   const js=await readFile(new URL('public/t.js',ROOT),'utf8');assert(Buffer.byteLength(js)<8192);
   assert(!/fbq\(|connect\.facebook|service_role|access_token/.test(js));new Function(js);
  });
+ await mkdir(new URL('evidence/',ROOT),{recursive:true});
  await writeFile(new URL('evidence/sql-persistence.json',ROOT),JSON.stringify({...await evidence(db),testDatabase:dir},null,2)+'\n');
  await db.close();
 });
